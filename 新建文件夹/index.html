@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F2EDE4">
+<meta name="description" content="榫卯：藏在木头里的东方智慧 —— 一榫一卯，一扣一合，传承千年木作之道">
+<title>榫卯：藏在木头里的东方智慧</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ 共用 SVG 定义（剖面图 / 箭头） ============ -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#6B8A7A"/>
+    </marker>
+    <g id="joint-base">
+      <path class="wood-a" d="M18,72 L150,72 L150,84 L243,84 L243,106 L150,106 L150,120 L18,120 Z"/>
+      <path class="wood-b" d="M205,38 L300,38 L300,152 L205,152 L205,106 L245,106 L245,84 L205,84 Z"/>
+      <path class="grain" d="M30,80 Q80,76 140,80 M30,90 Q75,86 140,90 M30,110 Q80,114 140,110"/>
+      <path class="grain" d="M215,50 Q255,46 292,50 M215,60 Q255,56 292,60 M215,140 Q255,144 292,140"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- ============ 页面容器 ============ -->
+  <main class="deck" id="deck">
+
+    <!-- ---------- 第 1 页 · 封面 ---------- -->
+    <section class="page page-cover" data-index="0" aria-label="封面">
+      <div class="cover-photo"><img src="assets/images/cover.png" alt="半拆解的榫卯木构件特写"></div>
+      <div class="cover-veil"></div>
+      <div class="cover-content reveal-group">
+        <div class="cover-rule"></div>
+        <p class="cover-kicker">中国传统木作技艺</p>
+        <h1 class="cover-title">榫卯</h1>
+        <p class="cover-subtitle-line">藏在木头里的东方智慧</p>
+        <div class="cover-rule short"></div>
+        <p class="cover-quote">一榫一卯，一扣一合<br>传承千年木作之道</p>
+      </div>
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span>向上滑动</span>
+        <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </section>
+
+    <!-- ---------- 第 2 页 · 目录 ---------- -->
+    <section class="page" data-index="1" aria-label="目录">
+      <div class="page-inner">
+        <div class="reveal-group page-head">
+          <p class="eyebrow">CONTENTS</p>
+          <h2 class="page-title">本次探索路径</h2>
+          <div class="head-rule"></div>
+        </div>
+        <nav class="toc" aria-label="章节导航">
+          <button class="toc-item reveal" data-target="2">
+            <span class="toc-icon"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h5"/></svg></span>
+            <span class="toc-label">历史溯源</span><span class="toc-num">01</span>
+            <span class="toc-arrow">›</span>
+          </button>
+          <button class="toc-item reveal" data-target="3">
+            <span class="toc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="10" height="8" rx="1"/><path d="M13 10h6v4h-6M16 6v12"/></svg></span>
+            <span class="toc-label">结构特点</span><span class="toc-num">02</span>
+            <span class="toc-arrow">›</span>
+          </button>
+          <button class="toc-item reveal" data-target="4">
+            <span class="toc-icon"><svg viewBox="0 0 24 24"><path d="M4 6h10l3 6-3 6H4z"/><path d="M17 4h3v16h-3l2-8z"/></svg></span>
+            <span class="toc-label">经典构件</span><span class="toc-num">03</span>
+            <span class="toc-arrow">›</span>
+          </button>
+          <button class="toc-item reveal" data-target="5">
+            <span class="toc-icon"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6zM11 7L4 14l6 6 7-7"/><path d="M4 14l-1 6 6-1"/></svg></span>
+            <span class="toc-label">制作工序</span><span class="toc-num">04</span>
+            <span class="toc-arrow">›</span>
+          </button>
+          <button class="toc-item reveal" data-target="6">
+            <span class="toc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18c-3 0-4-4-2-6s2-5 0-6-1-6 2-6z"/><circle cx="12" cy="8" r="1"/><circle cx="12" cy="16" r="1"/></svg></span>
+            <span class="toc-label">东方哲学</span><span class="toc-num">05</span>
+            <span class="toc-arrow">›</span>
+          </button>
+          <button class="toc-item reveal" data-target="7">
+            <span class="toc-icon"><svg viewBox="0 0 24 24"><path d="M12 21c5-3 8-7 8-12a5 5 0 0 0-9-3 5 5 0 0 0-9 3c0 5 3 9 8 12z"/><path d="M12 21V8"/></svg></span>
+            <span class="toc-label">当代传承</span><span class="toc-num">06</span>
+            <span class="toc-arrow">›</span>
+          </button>
+          <button class="toc-item reveal" data-target="8">
+            <span class="toc-icon"><svg viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.4 2.5c-.7.3-.9.8-.9 1.5M12 16.5h.01"/></svg></span>
+            <span class="toc-label">知识问答</span><span class="toc-num">07</span>
+            <span class="toc-arrow">›</span>
+          </button>
+        </nav>
+        <p class="toc-tip">轻触条目，直达对应章节</p>
+      </div>
+    </section>
+
+    <!-- ---------- 第 3 页 · 溯源 ---------- -->
+    <section class="page" data-index="2" aria-label="历史溯源">
+      <div class="page-inner">
+        <div class="reveal-group page-head">
+          <p class="eyebrow">01 / 溯源</p>
+          <h2 class="page-title">千年木作的起源</h2>
+          <div class="head-rule"></div>
+        </div>
+        <div class="history-figure reveal">
+          <img src="assets/images/ancient-frame.png" alt="中国传统木构架线稿">
+          <span class="fig-cap">古建木构架 · 斗栱与梁柱的咬合</span>
+        </div>
+        <div class="two-col reveal">
+          <p>榫卯是中国古代建筑与家具的核心结构工艺。早在<button class="year-tag" data-note="hemudu">河姆渡遗址时期</button>，先民已掌握带榫卯的木构件制作；不用一颗钉子、一滴胶水，仅凭构件间的凹凸咬合，便成就了木作体系。</p>
+          <p>从宫殿梁架到明式家具，榫卯历经<button class="year-tag" data-note="millennium">千年</button>不断演进。木材随温度湿度微胀缩，而结构预留的余地让它越用越稳——这是东方工匠把时间算进尺寸里的智慧。</p>
+        </div>
+        <p class="page-footnote reveal">点击文中带虚线的年代标注，可查看简短注释</p>
+      </div>
+    </section>
+
+    <!-- ---------- 第 4 页 · 核心特点 ---------- -->
+    <section class="page" data-index="3" aria-label="结构特点">
+      <div class="page-inner">
+        <div class="reveal-group page-head">
+          <p class="eyebrow">02 / 结构</p>
+          <h2 class="page-title">不用一钉一胶</h2>
+          <div class="head-rule"></div>
+        </div>
+        <p class="lead reveal">核心原理是「凹凸相合」：凸为榫，凹为卯。结构可拆可合，受力咬合越用越稳。</p>
+
+        <div class="diagram-wrap reveal">
+          <div class="diagram-stage" id="diagramStage">
+            <div class="force-panel is-active" data-panel="0">
+              <svg viewBox="0 0 320 190" role="img" aria-label="榫头与卯眼咬合剖面示意">
+                <use href="#joint-base"/>
+                <path class="leader" d="M92,44 L92,58 L186,84"/><circle class="leader-dot" cx="186" cy="84" r="2"/>
+                <text class="dia-label" x="92" y="38" text-anchor="middle">榫头</text>
+                <path class="leader" d="M258,172 L258,152 L228,106"/><circle class="leader-dot" cx="228" cy="106" r="2"/>
+                <text class="dia-label" x="258" y="184" text-anchor="middle">卯眼</text>
+              </svg>
+            </div>
+            <div class="force-panel" data-panel="1">
+              <svg viewBox="0 0 320 190" role="img" aria-label="受力后咬合更紧的示意">
+                <use href="#joint-base"/>
+                <path class="force-arrow" d="M255,8 L255,30" marker-end="url(#arrow)"/>
+                <path class="force-arrow" d="M300,95 L262,95" marker-end="url(#arrow)"/>
+                <path class="contact-hl" d="M205,84 L243,84 M205,106 L243,106"/>
+                <text class="dia-label accent" x="160" y="176" text-anchor="middle">受力越大 · 咬合越紧</text>
+              </svg>
+            </div>
+            <div class="force-panel" data-panel="2">
+              <svg viewBox="0 0 320 190" role="img" aria-label="木材胀缩缓冲示意">
+                <use href="#joint-base"/>
+                <path class="force-arrow" d="M120,34 Q160,20 200,34" marker-end="url(#arrow)"/>
+                <path class="force-arrow" d="M200,52 Q160,66 120,52" marker-end="url(#arrow)"/>
+                <path class="gap-mark" d="M244,84 L244,106"/>
+                <text class="dia-label accent" x="160" y="176" text-anchor="middle">留有余地 · 不易开裂</text>
+              </svg>
+            </div>
+          </div>
+          <div class="diagram-controls">
+            <button class="dia-dot is-active" data-panel="0" aria-label="第1张示意图"></button>
+            <button class="dia-dot" data-panel="1" aria-label="第2张示意图"></button>
+            <button class="dia-dot" data-panel="2" aria-label="第3张示意图"></button>
+          </div>
+          <p class="diagram-caption" id="diagramCaption">凹凸相合 · 榫入卯眼，构件彼此锁定</p>
+          <p class="page-footnote">左右滑动示意图，查看三种受力状态</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 第 5 页 · 经典构件 ---------- -->
+    <section class="page" data-index="4" aria-label="经典构件">
+      <div class="page-inner">
+        <div class="reveal-group page-head">
+          <p class="eyebrow">03 / 构件</p>
+          <h2 class="page-title">经典构件赏析</h2>
+          <div class="head-rule"></div>
+        </div>
+
+        <div class="component-rail" id="componentRail">
+          <button class="component-card reveal" data-comp="dovetail" aria-label="查看燕尾榫解说">
+            <span class="comp-art">
+              <svg viewBox="0 0 140 100">
+                <path class="cw" d="M8,26 L58,26 L76,50 L58,74 L8,74 Z"/>
+                <path class="cw2" d="M76,14 L132,14 L132,86 L76,86 L76,74 L92,50 L76,26 Z"/>
+                <path class="cg" d="M16,36 Q40,32 62,36 M16,64 Q40,68 62,64 M100,24 L124,24 M100,76 L124,76"/>
+              </svg>
+            </span>
+            <span class="comp-name">燕尾榫</span>
+            <span class="comp-desc">外宽内窄，抗拉防脱<br>常见于抽屉与箱体</span>
+            <span class="comp-more">轻触 · 听解说</span>
+          </button>
+
+          <button class="component-card reveal" data-comp="zongjiao" aria-label="查看粽角榫解说">
+            <span class="comp-art">
+              <svg viewBox="0 0 140 100">
+                <path class="cw" d="M70,12 L124,38 L70,64 L16,38 Z"/>
+                <path class="cw2" d="M16,38 L70,64 L70,94 L16,68 Z"/>
+                <path class="cw3" d="M124,38 L70,64 L70,94 L124,68 Z"/>
+                <path class="cg" d="M70,12 L70,64 M16,38 L124,38 M16,68 L124,68"/>
+              </svg>
+            </span>
+            <span class="comp-name">粽角榫</span>
+            <span class="comp-desc">三向四十五度相交<br>多用于柜体与桌框</span>
+            <span class="comp-more">轻触 · 听解说</span>
+          </button>
+
+          <button class="component-card reveal" data-comp="bawang" aria-label="查看霸王枨解说">
+            <span class="comp-art">
+              <svg viewBox="0 0 140 100">
+                <path class="cw" d="M14,20 L126,20 L126,28 L14,28 Z"/>
+                <path class="cw2" d="M34,28 L48,28 L44,92 L30,92 Z"/>
+                <path class="cw3" d="M96,28 L108,28 L112,92 L98,92 Z"/>
+                <path class="cw4" d="M42,62 L100,34 L104,41 L46,70 Z"/>
+                <path class="cg" d="M42,66 L100,38"/>
+              </svg>
+            </span>
+            <span class="comp-name">霸王枨</span>
+            <span class="comp-desc">隐藏式斜撑传力<br>多见于明式桌案</span>
+            <span class="comp-more">轻触 · 听解说</span>
+          </button>
+
+          <button class="component-card reveal" data-comp="qikou" aria-label="查看企口榫解说">
+            <span class="comp-art">
+              <svg viewBox="0 0 140 100">
+                <path class="cw" d="M10,28 L82,28 L82,42 L96,42 L96,58 L82,58 L82,72 L10,72 Z"/>
+                <path class="cw2" d="M130,24 L130,76 L76,76 L76,62 L90,62 L90,38 L76,38 L76,24 Z"/>
+                <path class="cg" d="M18,38 L70,38 M18,62 L70,62 M104,34 L122,34 M104,66 L122,66"/>
+              </svg>
+            </span>
+            <span class="comp-name">企口榫</span>
+            <span class="comp-desc">一侧出舌一侧开槽<br>常用于地板与壁板</span>
+            <span class="comp-more">轻触 · 听解说</span>
+          </button>
+        </div>
+        <p class="page-footnote">左右滑动浏览 · 点击构件查看寓意并收听语音解说</p>
+      </div>
+    </section>
+
+    <!-- ---------- 第 6 页 · 制作工序 ---------- -->
+    <section class="page" data-index="5" aria-label="制作工序">
+      <div class="page-inner">
+        <div class="reveal-group page-head">
+          <p class="eyebrow">04 / 工序</p>
+          <h2 class="page-title">古法工序：从原木到构件</h2>
+          <div class="head-rule"></div>
+        </div>
+        <p class="lead small reveal">全程手工测算，尺寸误差以毫米计。请按住卡片拖动，按先后顺序排列。</p>
+
+        <div class="sort-list" id="sortList">
+          <div class="sort-card" data-step="2"><span class="sort-no">03</span><span class="sort-label">凿出卯眼</span><span class="sort-desc">依墨线凿剔凹槽，深浅分毫不差</span><span class="sort-grip">⠿</span></div>
+          <div class="sort-card" data-step="0"><span class="sort-no">01</span><span class="sort-label">选料风干</span><span class="sort-desc">择纹理致密之木，自然阴干适度</span><span class="sort-grip">⠿</span></div>
+          <div class="sort-card" data-step="4"><span class="sort-no">05</span><span class="sort-label">试装咬合</span><span class="sort-desc">反复试装调整，以手感验松紧</span><span class="sort-grip">⠿</span></div>
+          <div class="sort-card" data-step="1"><span class="sort-no">02</span><span class="sort-label">划线开料</span><span class="sort-desc">以墨线定尺寸，锯解成方正坯料</span><span class="sort-grip">⠿</span></div>
+          <div class="sort-card" data-step="5"><span class="sort-no">06</span><span class="sort-label">打磨修整</span><span class="sort-desc">砂纸顺纹细磨，去棱留润</span><span class="sort-grip">⠿</span></div>
+          <div class="sort-card" data-step="3"><span class="sort-no">04</span><span class="sort-label">修出榫头</span><span class="sort-desc">削肩锉面，与卯眼严丝合缝</span><span class="sort-grip">⠿</span></div>
+        </div>
+
+        <button class="check-btn reveal" id="checkOrder">校验工序顺序</button>
+      </div>
+    </section>
+
+    <!-- ---------- 第 7 页 · 东方哲学 ---------- -->
+    <section class="page page-philosophy" data-index="6" aria-label="东方哲学">
+      <div class="page-inner">
+        <div class="reveal-group page-head">
+          <p class="eyebrow">05 / 哲学</p>
+          <h2 class="page-title">榫卯里的东方哲学</h2>
+          <div class="head-rule"></div>
+        </div>
+
+        <p class="philo-text reveal">
+          榫卯咬合，暗合<span class="kw" data-key="yinyang">阴阳互补</span>、<span class="kw" data-key="xushi">虚实相生</span>的东方思维。凸者为阳，凹者为阴；一实一虚，互为成全。构件之间彼此支撑、相互让位，是<span class="kw" data-key="zhongyong">中庸与共生</span>的处世逻辑。它不追求绝对的牢固，而追求<span class="kw" data-key="kechai">可拆可续</span>、历久弥新的长期平衡。
+        </p>
+
+        <div class="philo-diagram reveal" id="philoDiagram">
+          <svg viewBox="0 0 320 170" role="img" aria-label="阴阳纹样与榫卯结构对照图">
+            <g class="dia-part" data-key="yinyang">
+              <circle cx="78" cy="82" r="48" fill="none" stroke="#3B2F2F" stroke-width="1.4"/>
+              <path d="M78,34 a48,48 0 0,1 0,96 a24,24 0 0,0 0,-48 a24,24 0 0,1 0,-48 z" fill="#6B8A7A" fill-opacity=".18" stroke="#3B2F2F" stroke-width="1.1"/>
+              <circle cx="78" cy="58" r="5" fill="#F2EDE4" stroke="#3B2F2F" stroke-width="1"/>
+              <circle cx="78" cy="106" r="5" fill="#6B8A7A" fill-opacity=".35" stroke="#3B2F2F" stroke-width="1"/>
+            </g>
+            <path class="bridge" d="M134,82 L186,82" stroke-dasharray="3 4"/>
+
+            <g class="dia-part" data-key="xushi">
+              <path d="M196,62 L272,62 L272,102 L196,102 L196,88 L240,88 L240,76 L196,76 Z" fill="#C9A67B" fill-opacity=".2" stroke="#3B2F2F" stroke-width="1.4"/>
+              <path d="M240,60 L298,60 L298,104 L240,104 Z" fill="none" stroke="#3B2F2F" stroke-width="1.4"/>
+              <path d="M240,60 L240,104" stroke="#3B2F2F" stroke-width="1.2"/>
+            </g>
+            <g class="dia-part" data-key="zhongyong">
+              <path d="M196,118 L298,118 M196,114 L196,122 M298,114 L298,122" fill="none" stroke="#3B2F2F" stroke-width="1.2"/>
+            </g>
+            <g class="dia-part" data-key="kechai">
+              <path d="M228,138 Q248,128 268,138 M268,138 L262,133 M268,138 L262,143" fill="none" stroke="#3B2F2F" stroke-width="1.2"/>
+              <path d="M268,138 Q248,148 228,138 M228,138 L234,133 M228,138 L234,143" fill="none" stroke="#3B2F2F" stroke-width="1.2"/>
+            </g>
+          </svg>
+          <p class="philo-hint" id="philoHint">轻触上文关键词，照亮对应细节</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 第 8 页 · 当代传承 ---------- -->
+    <section class="page" data-index="7" aria-label="当代传承">
+      <div class="page-inner">
+        <div class="reveal-group page-head">
+          <p class="eyebrow">06 / 传承</p>
+          <h2 class="page-title">当代传承与创新</h2>
+          <div class="head-rule"></div>
+        </div>
+
+        <div class="heritage-tabs reveal" role="tablist">
+          <button class="heritage-tab is-active" data-side="0" role="tab" aria-selected="true">传统</button>
+          <span class="tab-divider"></span>
+          <button class="heritage-tab" data-side="1" role="tab" aria-selected="false">创新</button>
+        </div>
+
+        <div class="heritage-stage reveal" id="heritageStage">
+          <div class="heritage-panel is-active" data-side="0">
+            <div class="heritage-img"><img src="assets/images/craftsman.png" alt="传承人手工凿制榫卯"></div>
+            <h3>守一份古法</h3>
+            <p>老工匠守着古建修复与手工家具的作坊，一凿一斧，修旧如旧。手艺在指间传递，也在时间里慢慢变老——匠人老龄化、学习周期长，是真实的传承困境。</p>
+          </div>
+          <div class="heritage-panel" data-side="1">
+            <div class="heritage-img"><img src="assets/images/modern-design.png" alt="现代榫卯家具与文创设计"></div>
+            <h3>生一种新意</h3>
+            <p>年轻设计师把榫卯带进现代家具、文创摆件与空间装置。结构被重新拆解、简化、再组合——古老的咬合方式，正在新的尺度里继续生长。</p>
+          </div>
+        </div>
+        <p class="page-footnote">左右滑动图片，切换「传统 / 创新」两组图景</p>
+      </div>
+    </section>
+
+    <!-- ---------- 第 9 页 · 知识问答 ---------- -->
+    <section class="page" data-index="8" aria-label="知识问答">
+      <div class="page-inner">
+        <div class="reveal-group page-head">
+          <p class="eyebrow">07 / 问答</p>
+          <h2 class="page-title">非遗知识问答</h2>
+          <div class="head-rule"></div>
+        </div>
+        <div class="quiz-box reveal">
+          <p class="quiz-index">Q &nbsp;01 / 01</p>
+          <p class="quiz-question">榫卯结构中，凸出的连接部分被称作什么？</p>
+          <div class="quiz-options" id="quizOptions">
+            <button class="quiz-option" data-answer="A"><span class="opt-key">A</span>卯眼</button>
+            <button class="quiz-option" data-answer="B"><span class="opt-key">B</span>榫头</button>
+            <button class="quiz-option" data-answer="C"><span class="opt-key">C</span>企口</button>
+            <button class="quiz-option" data-answer="D"><span class="opt-key">D</span>楔子</button>
+          </div>
+          <p class="quiz-feedback" id="quizFeedback">请选择一项作答</p>
+        </div>
+        <p class="page-footnote reveal">选择一项作答，答完即可查看解析</p>
+      </div>
+    </section>
+
+    <!-- ---------- 第 10 页 · 参考资料 ---------- -->
+    <section class="page" data-index="9" aria-label="参考资料">
+      <div class="page-inner">
+        <div class="reveal-group page-head">
+          <p class="eyebrow">REFERENCES</p>
+          <h2 class="page-title">参考资料</h2>
+          <div class="head-rule"></div>
+        </div>
+        <ol class="ref-list reveal">
+          <li><span class="ref-num">1</span><span>中国非物质文化遗产数字博物馆 · 传统木作技艺条目</span></li>
+          <li><span class="ref-num">2</span><span>故宫博物院古建部公开木构工艺资料</span></li>
+          <li><span class="ref-num">3</span><span>《中国家具史》《榫卯的魅力》相关公开文献</span></li>
+        </ol>
+        <div class="ref-note reveal">
+          <span class="seal">考</span>
+          <p>工艺与历史信息均引自公开权威资料，无虚构演绎。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 第 11 页 · 封底 ---------- -->
+    <section class="page page-end" data-index="10" aria-label="封底">
+      <div class="end-texture"></div>
+      <div class="end-content reveal-group">
+        <svg class="end-mark" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M20,44 L64,44 L64,54 L96,54 L96,66 L64,66 L64,76 L20,76 Z" fill="none" stroke="#6B8A7A" stroke-width="1.4"/>
+          <path d="M76,26 L104,26 L104,94 L76,94 L76,66 L90,66 L90,54 L76,54 Z" fill="none" stroke="#6B8A7A" stroke-width="1.4"/>
+          <path d="M28,52 Q44,49 60,52 M28,68 Q44,71 60,68" fill="none" stroke="#C9A67B" stroke-width="1"/>
+        </svg>
+        <h2 class="end-title">木以载道<br>榫卯传心</h2>
+        <div class="end-rule"></div>
+        <p class="end-sub">感谢观看</p>
+        <p class="end-ai">AI 辅助创作说明：协助撰写文案、梳理知识点、生成辅助线稿；H5 页面排版与交互搭建亦在其辅助下完成。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 页码指示 ============ -->
+  <div class="pagination" id="pagination" aria-hidden="true"><span id="pageNow">01</span><span class="page-slash">/</span><span>11</span></div>
+  <nav class="dots" id="dots" aria-label="页面导航"></nav>
+
+  <!-- ============ 弹窗 / 提示 ============ -->
+  <div class="modal-backdrop" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <p class="modal-kicker" id="modalKicker">知识点</p>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+      <button class="audio-btn" id="audioBtn"><span class="audio-icon">♪</span><span id="audioLabel">播放语音解说</span></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" id="toastIcon">✓</span><span id="toastText"></span></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

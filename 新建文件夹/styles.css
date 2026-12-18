@@ -1,0 +1,337 @@
+/* ===== 榫卯 H5 · 低饱和国风 ===== */
+:root{
+  --walnut:#3B2F2F;
+  --dai:#6B8A7A;
+  --cream:#F2EDE4;
+  --wood:#C9A67B;
+  --ink-soft:rgba(59,47,47,.66);
+  --ink-faint:rgba(59,47,47,.38);
+  --line:rgba(59,47,47,.16);
+  --vh:1vh;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden}
+body{
+  background:var(--cream);
+  color:var(--walnut);
+  font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button{font-family:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+
+.app{position:fixed;inset:0;overflow:hidden;background:var(--cream)}
+.deck{position:absolute;top:0;left:0;width:100%;will-change:transform;transition:transform .78s cubic-bezier(.76,0,.24,1)}
+.page{
+  position:relative;
+  width:100%;
+  height:calc(var(--vh)*100);
+  overflow:hidden;
+}
+.page-inner{
+  height:100%;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:clamp(42px,7.5vh,86px) clamp(22px,6.4vw,72px) clamp(34px,6vh,70px);
+  display:flex;
+  flex-direction:column;
+}
+.page-inner::-webkit-scrollbar{width:0}
+
+/* ---------- 通用文字 ---------- */
+.eyebrow{
+  margin:0 0 10px;
+  font:500 10px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:.32em;
+  color:var(--dai);
+  text-transform:uppercase;
+}
+.page-title{
+  margin:0;
+  font-size:clamp(23px,6.1vw,34px);
+  font-weight:400;
+  letter-spacing:.1em;
+  line-height:1.45;
+}
+.head-rule{width:34px;height:1px;background:var(--wood);margin:16px 0 clamp(18px,3.4vh,32px)}
+.lead{margin:0 0 clamp(16px,3vh,26px);font-size:clamp(12.5px,3.5vw,15px);line-height:2;color:var(--ink-soft)}
+.lead.small{font-size:clamp(11.5px,3.2vw,13.5px);margin-bottom:14px}
+.page-footnote{
+  margin:auto 0 0;
+  padding-top:14px;
+  font:400 10px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:.06em;
+  color:var(--ink-faint);
+}
+
+/* ---------- 入场动效 ---------- */
+.reveal,.reveal-group>*{opacity:0;transform:translateY(15px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.page.is-active .reveal,.page.is-active .reveal-group>*{opacity:1;transform:none}
+
+/* ---------- 第 1 页 封面 ---------- */
+.page-cover{padding:0}
+.cover-photo{position:absolute;inset:0;overflow:hidden}
+.cover-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:scale(1.09);transform-origin:center top;filter:saturate(.72) contrast(.96)}
+.cover-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(242,237,228,.96) 0%,rgba(242,237,228,.88) 26%,rgba(242,237,228,.55) 46%,rgba(242,237,228,.08) 70%,rgba(242,237,228,.6) 100%)}
+.cover-content{position:absolute;top:clamp(70px,13vh,150px);left:0;right:0;text-align:center;padding:0 24px}
+.cover-rule{width:1px;height:clamp(24px,5vh,46px);background:var(--wood);margin:0 auto 18px;opacity:.85}
+.cover-rule.short{width:26px;height:1px;margin:18px auto}
+.cover-kicker{margin:0 0 12px;font:400 10px/1 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.42em;color:var(--dai)}
+.cover-title{margin:0;font-size:clamp(58px,20vw,104px);font-weight:400;letter-spacing:.22em;text-indent:.22em;line-height:1.1;color:var(--walnut)}
+.cover-subtitle-line{margin:8px 0 0;font-size:clamp(15px,4.4vw,21px);letter-spacing:.2em;text-indent:.2em;color:var(--walnut);text-shadow:0 1px 12px rgba(242,237,228,.95),0 0 5px rgba(242,237,228,.8)}
+.cover-quote{margin:0;font-size:clamp(11px,3.2vw,13.5px);line-height:2.1;letter-spacing:.18em;color:var(--ink-soft);text-shadow:0 1px 10px rgba(242,237,228,.95),0 0 5px rgba(242,237,228,.9)}
+.scroll-hint{position:absolute;bottom:clamp(24px,5vh,52px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:400 10px/1 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.24em;color:var(--walnut);opacity:.78;transition:opacity .4s}
+.scroll-hint svg{width:20px;height:20px;animation:bob 2.2s ease-in-out infinite}
+.scroll-hint.is-hidden{opacity:0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ---------- 第 2 页 目录 ---------- */
+.toc{display:flex;flex-direction:column;margin-top:2px}
+.toc-item{
+  position:relative;
+  display:flex;align-items:center;gap:14px;
+  width:100%;min-height:clamp(44px,7.6vh,68px);
+  padding:0 2px;
+  background:none;border:0;border-bottom:1px solid var(--line);
+  text-align:left;
+  transition:background .3s,padding .3s;
+}
+.toc-item:first-child{border-top:1px solid var(--line)}
+.toc-item:active{background:rgba(201,166,123,.14);padding-left:8px}
+.toc-icon{width:26px;height:26px;flex:0 0 26px;color:var(--dai)}
+.toc-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.toc-label{font-size:clamp(14px,4vw,17px);letter-spacing:.14em}
+.toc-num{margin-left:auto;font:400 10px/1 "PingFang SC",sans-serif;letter-spacing:.14em;color:var(--ink-faint)}
+.toc-arrow{margin-left:10px;font-size:20px;color:var(--wood);font-weight:300}
+.toc-tip{margin:16px 0 0;font:400 10px/1.6 "PingFang SC",sans-serif;letter-spacing:.1em;color:var(--ink-faint)}
+
+/* ---------- 第 3 页 溯源 ---------- */
+.history-figure{position:relative;margin:0 0 clamp(18px,3.5vh,30px)}
+.history-figure img{width:100%;height:clamp(150px,25vh,240px);object-fit:cover;object-position:center 30%;filter:saturate(.55) contrast(.96);border:1px solid rgba(59,47,47,.1)}
+.fig-cap{display:block;margin-top:7px;font:400 9.5px/1.5 "PingFang SC",sans-serif;letter-spacing:.12em;color:var(--ink-faint);text-align:right}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two-col p{margin:0;font-size:clamp(11.5px,3.25vw,14px);line-height:2.05;color:var(--ink-soft);text-align:justify}
+.two-col p+p{border-left:1px solid var(--line);padding-left:18px}
+.year-tag{
+  display:inline;border:0;background:none;padding:0;
+  color:var(--dai);font-size:inherit;line-height:inherit;
+  border-bottom:1px dashed var(--dai);
+}
+.year-tag:active{background:rgba(107,138,122,.15)}
+
+/* ---------- 第 4 页 结构 ---------- */
+.diagram-wrap{margin-top:2px}
+.diagram-stage{
+  position:relative;height:clamp(160px,27vh,260px);
+  border:1px solid rgba(59,47,47,.12);
+  background:rgba(255,255,255,.16);
+  overflow:hidden;
+  touch-action:pan-y;
+}
+.force-panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateX(22px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.force-panel.is-active{opacity:1;transform:none}
+.force-panel svg{width:100%;height:100%;max-height:240px}
+.wood-a{fill:rgba(201,166,123,.38);stroke:var(--walnut);stroke-width:1.5;stroke-linejoin:round}
+.wood-b{fill:rgba(201,166,123,.16);stroke:var(--walnut);stroke-width:1.5;stroke-linejoin:round}
+.grain{fill:none;stroke:rgba(59,47,47,.22);stroke-width:.7}
+.leader{fill:none;stroke:var(--dai);stroke-width:.9}
+.leader-dot{fill:var(--dai)}
+.dia-label{font:400 12px "Songti SC","SimSun",serif;fill:var(--dai);letter-spacing:.1em}
+.dia-label.accent{font-size:11.5px}
+.force-arrow{fill:none;stroke:var(--dai);stroke-width:1.5;stroke-linecap:round}
+.contact-hl{fill:none;stroke:var(--dai);stroke-width:2.4;stroke-linecap:round}
+.gap-mark{fill:none;stroke:var(--dai);stroke-width:1.2;stroke-dasharray:2 3}
+.diagram-controls{display:flex;justify-content:center;gap:9px;margin:14px 0 10px}
+.dia-dot{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(59,47,47,.25);transition:all .3s}
+.dia-dot.is-active{background:var(--dai);width:18px;border-radius:4px}
+.diagram-caption{margin:0;text-align:center;font-size:clamp(12px,3.3vw,14px);letter-spacing:.08em;color:var(--walnut)}
+
+/* ---------- 第 5 页 构件 ---------- */
+.component-rail{
+  display:flex;gap:14px;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:4px 0 12px;margin:auto -4px;
+  scrollbar-width:none;
+}
+.component-rail::-webkit-scrollbar{display:none}
+.component-card{
+  flex:0 0 min(72vw,286px);
+  scroll-snap-align:center;
+  display:flex;flex-direction:column;align-items:center;
+  padding:18px 14px 20px;
+  background:rgba(255,255,255,.22);
+  border:1px solid rgba(59,47,47,.14);
+  border-radius:2px;
+  text-align:center;
+  transition:border-color .35s,background .35s,box-shadow .35s;
+}
+.component-card.is-active{border-color:var(--wood);background:rgba(201,166,123,.12);box-shadow:0 4px 20px rgba(59,47,47,.06)}
+.comp-art{width:100%;height:clamp(96px,17vh,150px);display:flex;align-items:center;justify-content:center}
+.comp-art svg{width:100%;height:100%;max-height:150px}
+.cw{fill:rgba(201,166,123,.34);stroke:var(--walnut);stroke-width:1.4;stroke-linejoin:round}
+.cw2{fill:rgba(201,166,123,.2);stroke:var(--walnut);stroke-width:1.4;stroke-linejoin:round}
+.cw3{fill:rgba(107,138,122,.12);stroke:var(--walnut);stroke-width:1.4;stroke-linejoin:round}
+.cw4{fill:rgba(201,166,123,.26);stroke:var(--walnut);stroke-width:1.4;stroke-linejoin:round}
+.cg{fill:none;stroke:rgba(59,47,47,.28);stroke-width:.7}
+.comp-name{margin-top:6px;font-size:clamp(17px,4.6vw,21px);letter-spacing:.14em}
+.comp-desc{margin-top:8px;font-size:clamp(10.5px,3vw,12.5px);line-height:1.9;color:var(--ink-soft)}
+.comp-more{margin-top:auto;padding-top:14px;font:400 9.5px/1 "PingFang SC",sans-serif;letter-spacing:.16em;color:var(--dai)}
+
+/* ---------- 第 6 页 工序拖拽 ---------- */
+.sort-list{display:flex;flex-direction:column;gap:8px}
+.sort-card{
+  position:relative;
+  display:flex;align-items:center;gap:12px;
+  min-height:clamp(52px,8.2vh,70px);
+  padding:9px 12px;
+  background:rgba(255,255,255,.32);
+  border:1px solid rgba(201,166,123,.65);
+  border-radius:3px;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  cursor:grab;
+  transition:border-color .25s,background .25s,box-shadow .2s;
+}
+.sort-card:active{cursor:grabbing}
+.sort-card.is-source{opacity:.24}
+.sort-card.is-over{border-color:var(--dai);background:rgba(107,138,122,.1)}
+.sort-card.is-correct{border-color:var(--dai);background:rgba(107,138,122,.12)}
+.sort-no{font:500 10px/1 "PingFang SC",sans-serif;letter-spacing:.08em;color:var(--wood);width:20px;flex:0 0 20px}
+.sort-label{font-size:clamp(13px,3.7vw,16px);letter-spacing:.1em;white-space:nowrap}
+.sort-desc{font-size:clamp(9.5px,2.7vw,11.5px);line-height:1.5;color:var(--ink-faint);margin-left:auto;text-align:right;max-width:56%}
+.sort-grip{color:var(--wood);font-size:16px;opacity:.7;flex:0 0 auto}
+.drag-ghost{
+  position:fixed;z-index:999;pointer-events:none;
+  opacity:.78;transform:rotate(-1.2deg) scale(1.02);
+  box-shadow:0 12px 32px rgba(59,47,47,.2);
+  background:var(--cream);
+}
+.check-btn{
+  align-self:center;
+  margin-top:clamp(14px,2.6vh,22px);
+  padding:11px 30px;
+  background:var(--dai);color:var(--cream);
+  border:0;border-radius:22px;
+  font-size:12px;letter-spacing:.18em;
+  transition:opacity .3s,transform .2s;
+}
+.check-btn:active{transform:scale(.97);opacity:.85}
+
+/* ---------- 第 7 页 哲学 ---------- */
+.page-philosophy .page-inner{justify-content:flex-start}
+.philo-text{
+  margin:clamp(6px,2vh,18px) 0 clamp(18px,4vh,36px);
+  font-size:clamp(13px,3.7vw,16px);
+  line-height:2.35;
+  letter-spacing:.055em;
+  text-align:center;
+  color:var(--walnut);
+}
+.kw{position:relative;color:var(--dai);cursor:pointer;border-bottom:1px dashed var(--dai);padding:0 2px}
+.kw:active,.kw.is-on{background:rgba(107,138,122,.16)}
+.philo-diagram{margin-top:auto;padding-bottom:8px}
+.philo-diagram svg{width:100%;height:auto;max-height:clamp(120px,21vh,190px)}
+.dia-part{transition:opacity .4s,filter .4s}
+.dia-part path,.dia-part circle{transition:stroke .4s,stroke-width .4s,fill-opacity .4s}
+.dia-part.hl path,.dia-part.hl circle{stroke:var(--dai)!important;stroke-width:2.4!important;fill-opacity:.28!important}
+.bridge{fill:none;stroke:var(--wood);stroke-width:1.2}
+.philo-hint{margin:8px 0 0;text-align:center;font:400 10px/1.6 "PingFang SC",sans-serif;letter-spacing:.1em;color:var(--ink-faint);min-height:16px}
+
+/* ---------- 第 8 页 传承 ---------- */
+.heritage-tabs{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:16px}
+.heritage-tab{background:none;border:0;padding:6px 4px;font-size:clamp(14px,4vw,17px);letter-spacing:.18em;color:var(--ink-faint);position:relative;transition:color .3s}
+.heritage-tab.is-active{color:var(--walnut)}
+.heritage-tab.is-active::after{content:"";position:absolute;left:20%;right:20%;bottom:-2px;height:1px;background:var(--dai)}
+.tab-divider{width:1px;height:14px;background:var(--line)}
+.heritage-stage{position:relative;flex:1;min-height:0}
+.heritage-panel{position:absolute;inset:0;opacity:0;transform:translateX(20px);transition:opacity .45s,transform .45s;pointer-events:none}
+.heritage-panel.is-active{opacity:1;transform:none}
+.heritage-img{height:clamp(150px,31vh,290px);overflow:hidden;border:1px solid rgba(59,47,47,.1)}
+.heritage-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.55) contrast(.95)}
+.heritage-panel h3{margin:16px 0 8px;font-size:clamp(16px,4.4vw,20px);font-weight:400;letter-spacing:.16em}
+.heritage-panel p{margin:0;font-size:clamp(11.5px,3.25vw,14px);line-height:2.05;color:var(--ink-soft);text-align:justify}
+
+/* ---------- 第 9 页 问答 ---------- */
+.quiz-box{margin-top:clamp(10px,2.5vh,22px);padding:clamp(18px,4vh,32px) clamp(16px,5vw,28px);background:rgba(255,255,255,.28);border:1px solid rgba(201,166,123,.5)}
+.quiz-index{margin:0 0 14px;font:500 10px/1 "PingFang SC",sans-serif;letter-spacing:.22em;color:var(--wood)}
+.quiz-question{margin:0 0 clamp(20px,4vh,32px);font-size:clamp(14px,4vw,18px);line-height:1.9;letter-spacing:.04em}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-option{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 12px;
+  background:var(--cream);
+  border:1px solid rgba(59,47,47,.2);
+  border-radius:16px;
+  font-size:clamp(12px,3.5vw,15px);
+  letter-spacing:.08em;
+  transition:all .3s;
+}
+.opt-key{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;border:1px solid var(--line);border-radius:50%;font:500 10px/1 "PingFang SC",sans-serif;color:var(--ink-soft)}
+.quiz-option.is-correct{background:var(--dai);border-color:var(--dai);color:var(--cream)}
+.quiz-option.is-correct .opt-key{border-color:rgba(242,237,228,.6);color:var(--cream)}
+.quiz-option.is-wrong{background:rgba(147,96,80,.16);border-color:rgba(147,96,80,.5)}
+.quiz-option.is-dim{opacity:.45}
+.quiz-feedback{margin:20px 0 0;min-height:20px;text-align:center;font-size:clamp(11px,3.1vw,13px);letter-spacing:.08em;color:var(--dai)}
+
+/* ---------- 第 10 页 参考 ---------- */
+.ref-list{list-style:none;margin:8px 0 0;padding:0}
+.ref-list li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.ref-num{font:400 11px/1.7 "PingFang SC",sans-serif;color:var(--wood);flex:0 0 16px}
+.ref-list li span:last-child{font-size:clamp(11.5px,3.2vw,13.5px);line-height:1.85;color:var(--ink-soft)}
+.ref-note{display:flex;gap:16px;align-items:center;margin-top:clamp(22px,5vh,44px);padding:16px 18px;border:1px solid rgba(59,47,47,.12);background:rgba(255,255,255,.18)}
+.seal{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border:1px solid var(--dai);color:var(--dai);font-size:18px}
+.ref-note p{margin:0;font-size:clamp(10.5px,3vw,12.5px);line-height:1.85;color:var(--ink-soft)}
+
+/* ---------- 第 11 页 封底 ---------- */
+.page-end{padding:0;display:flex;align-items:center;justify-content:center;text-align:center}
+.end-texture{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.42),transparent 62%),
+  repeating-linear-gradient(92deg,rgba(59,47,47,.028) 0 1px,transparent 1px 9px),
+  linear-gradient(160deg,#F5F0E8,#EDE6DA);
+}
+.end-content{position:relative;padding:0 28px}
+.end-mark{width:clamp(74px,20vw,104px);height:auto;margin-bottom:clamp(18px,4vh,34px);opacity:.85}
+.end-title{margin:0;font-size:clamp(26px,7.4vw,40px);font-weight:400;line-height:1.7;letter-spacing:.16em;text-indent:.16em}
+.end-rule{width:1px;height:34px;background:var(--wood);margin:clamp(16px,3.6vh,28px) auto}
+.end-sub{margin:0;font-size:clamp(13px,3.6vw,16px);letter-spacing:.36em;text-indent:.36em;color:var(--dai)}
+.end-ai{margin:clamp(34px,8vh,72px) auto 0;max-width:290px;font:400 9.5px/1.9 "PingFang SC",sans-serif;letter-spacing:.04em;color:var(--ink-faint)}
+
+/* ---------- 页码 / 圆点 ---------- */
+.pagination{position:absolute;right:clamp(12px,3.5vw,24px);bottom:clamp(16px,3.5vh,28px);display:flex;gap:5px;align-items:baseline;font:400 10px/1 "PingFang SC",sans-serif;letter-spacing:.08em;color:var(--ink-soft);z-index:20}
+#pageNow{color:var(--walnut);font-size:12px}
+.page-slash{opacity:.5}
+.dots{position:absolute;right:clamp(9px,2.8vw,18px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:clamp(7px,1.5vh,11px);z-index:20}
+.dot{width:5px;height:5px;padding:0;border:0;border-radius:50%;background:rgba(59,47,47,.3);transition:all .35s}
+.dot.is-active{background:var(--dai);height:14px;border-radius:3px}
+
+/* ---------- 弹窗 ---------- */
+.modal-backdrop{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:26px;background:rgba(59,47,47,.36);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .32s}
+.modal-backdrop.is-open{opacity:1;pointer-events:auto}
+.modal-card{position:relative;width:100%;max-width:340px;padding:30px 26px 24px;background:var(--cream);border:1px solid rgba(201,166,123,.6);box-shadow:0 20px 60px rgba(59,47,47,.18);transform:translateY(12px);transition:transform .32s}
+.modal-backdrop.is-open .modal-card{transform:none}
+.modal-close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:24px;line-height:1;color:var(--ink-faint);font-weight:300}
+.modal-kicker{margin:0 0 10px;font:400 9px/1 "PingFang SC",sans-serif;letter-spacing:.28em;color:var(--dai)}
+.modal-title{margin:0 0 14px;font-size:20px;font-weight:400;letter-spacing:.14em}
+.modal-body{margin:0;font-size:clamp(12px,3.4vw,14px);line-height:2;color:var(--ink-soft)}
+.modal-body .meaning{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--dai)}
+.audio-btn{display:flex;align-items:center;gap:8px;margin:20px auto 0;padding:9px 20px;background:var(--dai);color:var(--cream);border:0;border-radius:20px;font-size:11px;letter-spacing:.12em}
+.audio-icon{font-size:14px;line-height:1}
+
+/* ---------- 提示条 ---------- */
+.toast{position:absolute;left:50%;bottom:clamp(64px,13vh,120px);z-index:80;display:flex;align-items:center;gap:9px;padding:11px 20px;background:var(--walnut);color:var(--cream);border-radius:24px;font-size:12px;letter-spacing:.06em;white-space:nowrap;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.is-show{opacity:.96;transform:translate(-50%,0)}
+.toast-icon{color:var(--wood);font-size:14px}
+
+/* ---------- 小屏适配 ---------- */
+@media (max-height:660px){
+  .page-inner{padding-top:clamp(30px,5vh,44px);padding-bottom:20px}
+  .head-rule{margin:10px 0 14px}
+  .lead{margin-bottom:12px}
+  .cover-content{top:clamp(52px,10vh,90px)}
+}
+@media (min-width:720px){
+  .page-inner{max-width:620px;margin:0 auto}
+  .dots{right:26px}
+}
